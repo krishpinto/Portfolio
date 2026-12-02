@@ -29,6 +29,52 @@ export const PROJECTS: Project[] = [
     note: "paying clients",
   },
   {
+    id: "frappe-sheets",
+    title: "Frappe Sheets",
+    period: {
+      start: "10.2026",
+    },
+    links: [
+      {
+        label: "GitHub",
+        url: "https://github.com/frappe/suite/tree/develop/frontend/src/apps/sheets",
+      },
+    ],
+    logo: "/images/projects/sheets.svg",
+    cover: "/images/projects/sheets/hero-light.webp",
+    coverDark: "/images/projects/sheets/hero-dark.webp",
+    gallery: [
+      {
+        src: "/images/projects/sheets/detail.webp",
+        srcDark: "/images/projects/sheets/detail-dark.webp",
+        alt: "Formula autocomplete next to data bars and conditional formatting",
+      },
+      {
+        src: "/images/projects/sheets/collab-light.webp",
+        srcDark: "/images/projects/sheets/collab-dark.webp",
+        alt: "Two people editing the same sheet live, with named cursors",
+      },
+    ],
+    logoColor: "#278F5E",
+    skills: [
+      "TypeScript",
+      "Vue",
+      "Rust",
+      "WebAssembly",
+      "Yjs",
+      "Python",
+      "Frappe",
+    ],
+    description: `The spreadsheet in Frappe Suite, Frappe's open-source office suite. I work on it as an intern at Frappe.
+- Moved calculation onto IronCalc (Rust compiled to WASM) in a Web Worker, and removed the old engine.
+- Split the canvas grid into typed modules and converted the editor to TypeScript.
+- Live collaboration on Yjs: a shared document schema, undo that only reverts your own edits, and named remote cursors.
+- Excel import and export that keeps styles, sizes, freeze panes, merges, conditional formats and charts.
+- Dark mode, the toolbar and menus, and chart and pivot fixes.`,
+    note: "80 merged PRs",
+    isActive: true,
+  },
+  {
     id: "artemis-cli",
     title: "Artemis CLI",
     period: {
