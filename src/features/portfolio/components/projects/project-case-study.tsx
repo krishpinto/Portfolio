@@ -5,6 +5,7 @@ import { Icons } from "@/components/icons"
 import { Markdown } from "@/components/markdown"
 import { ProseMono } from "@/components/ui/typography"
 import { UTM_PARAMS } from "@/config/site"
+import { cn } from "@/lib/utils"
 import { addQueryParams } from "@/utils/url"
 
 import type { Project } from "../../types/projects"
@@ -26,6 +27,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
   return (
     <article className="group/project screen-line-bottom">
       <ProjectCover project={project} />
+      <ProjectGallery project={project} />
 
       <div className="space-y-5 p-4 pt-5">
         <div className="space-y-2">
@@ -112,10 +114,10 @@ function ProjectCover({ project }: { project: Project }) {
   return (
     <div className="screen-line-bottom relative flex aspect-video items-center justify-center overflow-hidden bg-muted/30">
       {project.cover ? (
-        <Image
+        <ThemedImage
           src={project.cover}
+          srcDark={project.coverDark}
           alt={`${project.title} screenshot`}
-          fill
           sizes="(min-width: 768px) 768px, 100vw"
           className="object-cover object-top transition-[scale] duration-500 ease-out group-hover/project:scale-[1.02]"
         />
@@ -139,6 +141,73 @@ function ProjectCover({ project }: { project: Project }) {
           </div>
         </>
       )}
+    </div>
+  )
+}
+
+/**
+ * Renders both versions and lets CSS pick one, rather than reading the theme
+ * in JS: the page is server-rendered before the theme is known, so a JS
+ * switch would flash the wrong screenshot on load.
+ */
+function ThemedImage({
+  src,
+  srcDark,
+  alt,
+  sizes,
+  className,
+}: {
+  src: string
+  srcDark?: string
+  alt: string
+  sizes: string
+  className?: string
+}) {
+  if (!srcDark) {
+    return (
+      <Image src={src} alt={alt} fill sizes={sizes} className={className} />
+    )
+  }
+
+  return (
+    <>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        className={cn(className, "dark:hidden")}
+      />
+      <Image
+        src={srcDark}
+        alt={alt}
+        fill
+        sizes={sizes}
+        className={cn(className, "hidden dark:block")}
+      />
+    </>
+  )
+}
+
+function ProjectGallery({ project }: { project: Project }) {
+  if (!project.gallery?.length) return null
+
+  return (
+    <div className="screen-line-bottom grid grid-cols-2 gap-px bg-line">
+      {project.gallery.map((shot) => (
+        <div
+          key={shot.src}
+          className="relative aspect-video overflow-hidden bg-background"
+        >
+          <ThemedImage
+            src={shot.src}
+            srcDark={shot.srcDark}
+            alt={shot.alt}
+            sizes="(min-width: 768px) 384px, 50vw"
+            className="object-cover object-top"
+          />
+        </div>
+      ))}
     </div>
   )
 }

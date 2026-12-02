@@ -35,6 +35,16 @@ export type Project = {
    */
   cover?: string
   /**
+   * Dark-mode version of `cover`. When set, the card swaps to it under the
+   * dark theme, so a product with its own dark mode is shown in both.
+   */
+  coverDark?: string
+  /**
+   * Extra screenshots shown in a grid under the cover, paths under /public.
+   * Each one can carry its own dark-mode version, like `coverDark`.
+   */
+  gallery?: { src: string; srcDark?: string; alt: string }[]
+  /**
    * Brand colour for the logo, e.g. "#6C5CD6". When set, the logo is drawn as a
    * CSS mask: muted grey at rest, this colour when the card is hovered.
    * Requires a single-colour logo on a transparent background.
