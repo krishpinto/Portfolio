@@ -8,7 +8,7 @@ export const AWARDS: Award[] = [
     date: "2025-01",
     grade: "University",
     description:
-      "- 1700+ participants\n- Project: Sentinel — On-Device Android Scam Detection System",
+      "- 1st of 1,700+ participants\n- Built [Sentinel](https://github.com/krishpinto/Sentinel), an on-device Android system that detects scam calls\n- Custom Android launcher with system-level call interception and real-time ML inference (TensorFlow Lite)\n- Runs with no cloud dependency, at sub-200ms detection latency\n- Hybrid React Native + Kotlin app on Android's native telephony APIs, with a foreground service that persists across the device lifecycle",
     referenceLink: "/documents/certificates/hack4innovation.pdf",
     image: {
       src: "/images/certificates/hack4innovation.webp",

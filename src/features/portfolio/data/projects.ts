@@ -15,18 +15,18 @@ export const PROJECTS: Project[] = [
       "Next.js",
       "TypeScript",
       "AWS SES",
+      "AWS SNS",
       "QStash",
       "PostgreSQL",
-      "Node.js",
-      "React",
+      "Drizzle",
     ],
-    description: `Email campaign platform with a paying client — full pipeline from block editor to inbox.
-- Block editor → email-safe HTML renderer with a pixel-accurate preview before send.
-- SES fan-out send pipeline: QStash-queued, idempotent workers, suppression-loop handling for bounces and complaints.
-- 200,000+ emails sent to date, with sending capacity well beyond that.`,
+    description: `Multi-tenant email campaign platform on AWS, live with paying clients.
+- Block editor that compiles to email-safe HTML, sent through Amazon SES.
+- Send pipeline fans batches out to signature-verified workers, idempotent under retry and paced to the SES send-rate limit.
+- SES configuration set → SNS → webhook feeds a global suppression list that every later send checks.
+- 200,000+ emails sent to date.`,
     badges: [{ label: "Live Clients", type: "achievement" }],
     note: "paying clients",
-    isActive: true,
   },
   {
     id: "artemis-cli",
@@ -43,43 +43,21 @@ export const PROJECTS: Project[] = [
       { label: "2,000+ npm downloads", type: "achievement" },
       { label: "Artemis Cloud — Coming Soon", type: "soon" },
     ],
-    note: "2k+ installs",
+    note: "2k+ downloads",
     skills: [
-      "Node.js",
-      "TypeScript",
       "Kubernetes",
-      "PostgreSQL",
-      "Redis",
-      "MongoDB",
+      "TypeScript",
+      "Node.js",
+      "Ink",
+      "Docker",
       "Next.js",
-      "esbuild",
       "npm",
     ],
-    description: `One command replaces your entire dev infrastructure setup — Artemis provisions persistent, production-grade database clusters locally so your environment matches prod from day one.
-- Kubernetes-native operator: spins up PostgreSQL, Redis, and MongoDB clusters from declarative manifests, managing persistent volume claims, pod lifecycle, and stable connection endpoints across restarts.
-- Full-stack web dashboard (Next.js + TypeScript) with live database introspection via native drivers — real-time health indicators, connection strings ready for direct .env consumption.
-- Ships as a single distributable binary via esbuild, published to npm.`,
+    description: `One command deploys a full local dev stack to Kubernetes, with no YAML to write.
+- Provisions up to 8 services through the Kubernetes API: Postgres, Redis, MongoDB, MySQL, MinIO, Prometheus, Grafana and RabbitMQ.
+- Interactive terminal UI to pick services, deployed in parallel. Re-deploys are idempotent.
+- Prints working connection strings when it finishes, and ships a web dashboard for what's running.`,
     isActive: true,
-  },
-  {
-    id: "sentinel",
-    title: "Sentinel",
-    period: {
-      start: "01.2025",
-    },
-    links: [{ label: "GitHub", url: "https://github.com/krishpinto/Sentinel" }],
-    skills: ["React Native", "Kotlin", "Android", "TensorFlow Lite"],
-    description: `On-device Android scam detection system with real-time ML inference and system-level call interception.
-- Custom Android launcher with system-level call interception and real-time on-device ML inference.
-- No cloud dependency, sub-200ms detection latency.
-- Hybrid React Native + Kotlin architecture using Android's native telephony APIs.
-- Foreground service persistence across device lifecycle.`,
-    badges: [
-      {
-        label: "1st Place @ Hack4Innovation VesIT — 1,700+ participants",
-        type: "achievement",
-      },
-    ],
   },
   {
     id: "Grasp",
@@ -105,19 +83,5 @@ export const PROJECTS: Project[] = [
 - 3D memory graph (react-force-graph-3d + three.js) — orbit, zoom, and fly through a project's decision history.
 - Secret redaction before storage; dual persistence to SQLite + human-readable Markdown.
 - Ships an MCP server so any MCP-capable agent can recall memory automatically.`,
-  },
-  {
-    id: "lumeo",
-    title: "Lumeo",
-    period: {
-      start: "09.2024",
-    },
-    link: "https://lumeo.krishpinto.co.in/",
-    links: [{ label: "GitHub", url: "https://github.com/krishpinto/Lumeo" }],
-    skills: ["Next.js", "Gemini API", "Firebase", "Cloudflare"],
-    description: `AI-powered event planning platform with LLM-driven workflow generation.
-- LLM-driven workflow generation converting event inputs into structured planning timelines.
-- ~70% reduction in manual planning time.
-- ~99.5% uptime via Firebase + Cloudflare.`,
   },
 ]
