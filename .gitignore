@@ -41,8 +41,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# ncdai
-.ncdai
+# capture script output
+.screenshots
+
+# local build and type-check logs
+.tmp/*.txt
 
 # local reference clones (not mine, never pushed)
 /reframix/
