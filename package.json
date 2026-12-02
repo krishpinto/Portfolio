@@ -1,24 +1,16 @@
 {
-  "name": "chanhdai.com",
+  "name": "krishpinto.co.in",
   "version": "0.1.0",
-  "description": "A minimal, pixel-perfect dev portfolio, shadcn registry, and blog.",
-  "homepage": "https://chanhdai.com",
+  "description": "Krish Pinto's personal site and portfolio.",
+  "homepage": "https://krishpinto.co.in",
   "license": "MIT",
   "author": {
-    "name": "Nguyen Chanh Dai",
-    "email": "dai@chanhdai.com",
-    "url": "https://github.com/ncdai"
+    "name": "Krish Pinto",
+    "url": "https://krishpinto.co.in"
   },
-  "contributors": [
-    {
-      "name": "Nguyen Chanh Dai",
-      "email": "dai@chanhdai.com",
-      "url": "https://github.com/ncdai"
-    }
-  ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ncdai/chanhdai.com.git"
+    "url": "git+https://github.com/krishpinto/Portfolio.git"
   },
   "scripts": {
     "dev": "next dev",
@@ -40,7 +32,6 @@
     "@bprogress/next": "^3.2.12",
     "@date-fns/tz": "^1.4.1",
     "@hookform/resolvers": "^4.1.0",
-    "@ncdai/react-wheel-picker": "^1.2.0",
     "@paper-design/shaders-react": "^0.0.80",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
