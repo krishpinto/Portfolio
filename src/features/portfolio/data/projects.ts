@@ -41,8 +41,8 @@ export const PROJECTS: Project[] = [
       },
     ],
     logo: "/images/projects/sheets.svg",
-    cover: "/images/projects/sheets/hero-light.webp",
-    coverDark: "/images/projects/sheets/hero-dark.webp",
+    cover: "/images/projects/sheets/hero-v2-light.webp",
+    coverDark: "/images/projects/sheets/hero-v2-dark.webp",
     gallery: [
       {
         src: "/images/projects/sheets/detail.webp",
