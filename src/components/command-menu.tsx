@@ -6,12 +6,12 @@ import {
   AwardIcon,
   BoxIcon,
   BriefcaseBusinessIcon,
+  CatIcon,
   CircleCheckBigIcon,
   CornerDownLeftIcon,
   FileTextIcon,
   LayersIcon,
   MoonStarIcon,
-  MousePointer2Icon,
   ScrollTextIcon,
   SunMediumIcon,
 } from "lucide-react"
@@ -30,7 +30,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
-import { useDuckFollowerVisibility } from "@/hooks/use-duck-follower-visibility"
+import { useCatFollowerVisibility } from "@/hooks/use-cat-follower-visibility"
 import { trackEvent } from "@/lib/events"
 import { copyToClipboardWithEvent } from "@/utils/copy"
 
@@ -140,7 +140,7 @@ export function CommandMenu({
 
   const [open, setOpen] = useState(false)
 
-  const [, setIsDuckFollowerVisible] = useDuckFollowerVisibility()
+  const [, setIsCatFollowerVisible] = useCatFollowerVisibility()
 
   useHotkeys(
     "mod+k, slash",
@@ -214,17 +214,17 @@ export function CommandMenu({
     [setTheme]
   )
 
-  const handleToggleDuckFollower = useCallback(() => {
+  const handleToggleCatFollower = useCallback(() => {
     setOpen(false)
-    setIsDuckFollowerVisible((isVisible) => !isVisible)
+    setIsCatFollowerVisible((isVisible) => !isVisible)
 
     trackEvent({
       name: "command_menu_action",
       properties: {
-        action: "toggle_duck_follower",
+        action: "toggle_cat_follower",
       },
     })
-  }, [setIsDuckFollowerVisible])
+  }, [setIsCatFollowerVisible])
 
   return (
     <>
@@ -309,9 +309,9 @@ export function CommandMenu({
           </CommandGroup>
 
           <CommandGroup heading="Interactive Features">
-            <CommandItem onSelect={handleToggleDuckFollower}>
-              <MousePointer2Icon />
-              Toggle Duck Follower
+            <CommandItem onSelect={handleToggleCatFollower}>
+              <CatIcon />
+              Toggle Cat
             </CommandItem>
           </CommandGroup>
 

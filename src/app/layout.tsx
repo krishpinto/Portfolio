@@ -5,7 +5,6 @@ import Script from "next/script"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
 import type { WebSite, WithContext } from "schema-dts"
 
-import { DuckFollower } from "@/components/duck-follower"
 import { OnekoCat } from "@/components/oneko-cat"
 import { Providers } from "@/components/providers"
 import { META_THEME_COLORS, SITE_INFO, X_USERNAME } from "@/config/site"
@@ -134,7 +133,6 @@ export default function RootLayout({
         <Providers>
           <NuqsAdapter>
             {children}
-            <DuckFollower />
             <OnekoCat />
           </NuqsAdapter>
         </Providers>
